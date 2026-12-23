@@ -18,7 +18,7 @@ def main():
     load_dotenv()
 
     # Initialize the model with built-in retries
-    # max_retries: try again up to 3 times if a call fails
+    # max_retries: 3 tries in total (the first call and 2 retries)
     # timeout: stop waiting for a reply after 30 seconds
     llm = ChatGoogleGenerativeAI(
         model="gemini-3.1-flash-lite",

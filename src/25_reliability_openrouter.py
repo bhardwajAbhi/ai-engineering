@@ -18,7 +18,8 @@ def main():
     load_dotenv()
 
     # Initialize the model with built-in retries
-    # max_retries: try again up to 3 times if a call fails
+    # max_retries: OpenRouter turns this number into time, about 2.5 minutes for each 1
+    # so 3 means it keeps trying a failed call for up to about 7.5 minutes (3 x 2.5)
     # timeout: stop waiting for a reply after 30000 milliseconds (30 seconds)
     llm = ChatOpenRouter(
         model="meta-llama/llama-3.1-8b-instruct",
